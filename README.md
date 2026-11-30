@@ -152,52 +152,70 @@ fallback and icons come from it.
 
 ## Quick install
 
-Every top-level folder is one app's config, named after its folder in `~/.config`.
-Take the whole thing or only the parts you like.
+> [!NOTE]
+> Built and tested on **Fedora 44**. The installer only installs packages on Fedora (from
+> Fedora's repos plus [Terra](https://terra.fyralabs.com/)). On other distros it prints the
+> package list for you to install yourself, then still sets up the configs.
 
-**1. Clone.** Somewhere like `~/dotfiles`, which the command palette's `dotfiles` entry opens.
+**1. Clone.** `~/dotfiles` is a good spot: the command palette's `dotfiles` entry opens it.
 
 ```sh
-git clone https://github.com/02bbits/rice.git ~/dotfiles
+git clone https://github.com/02bbits/winiri.git ~/dotfiles
 cd ~/dotfiles
 ```
 
-**2. Back up anything that would clash.**
+**2. Run the installer.**
 
 ```sh
-apps="niri waybar rofi quickshell swaync swaylock wlogout ghostty scripts zellij nvim yazi"
-for d in $apps; do
-  [ -e ~/.config/$d ] && mv ~/.config/$d ~/.config/$d.bak
-done
-[ -e ~/.zshrc ] && mv ~/.zshrc ~/.zshrc.bak
+./install.sh
 ```
 
-**3. Copy.** Every folder goes to `~/.config/<folder>`, except `zsh/.zshrc`, which goes in `~`.
+It lists every change and waits for a `y` before making it. Answer `n` to skip that step.
 
-```sh
-for d in $apps; do cp -r "$d" ~/.config/; done
-cp zsh/.zshrc ~/.zshrc
-```
+- **Terra repo:** offers to enable it if it isn't enabled yet.
+- **Lock screen:** if plain `swaylock` is installed, offers to swap it for `swaylock-effects`.
+- **Packages:** lists the missing ones and installs them with `dnf`, which shows its own summary and asks again.
+- **`wl-gammarelay-rs`:** offers to build it with cargo. It isn't packaged anywhere.
+- **Shell:** offers to install oh-my-zsh and the `zsh-syntax-highlighting` plugin that `.zshrc` uses.
+- **Configs:** asks about each folder in turn and copies it to `~/.config/<folder>`.
+  `zsh/.zshrc` goes to `~/.zshrc`. If something is already there, it is first moved to
+  `<name>_bak`, for example `~/.config/niri_bak`, so nothing is overwritten.
 
-Only want part of it? Copy single folders, e.g. `cp -r rofi ~/.config/`.
-
-**4. Set up your monitors** in `~/.config/niri/monitor.kdl`. It ships empty; `niri msg outputs`
+**3. Set up your monitors** in `~/.config/niri/monitor.kdl`. It ships empty; `niri msg outputs`
 lists your outputs, and `nwg-displays` can write the file for you.
 
-**5. Log out and pick Niri** from your display manager. niri reloads `config.kdl` live after
+**4. Log out and pick Niri** from your display manager. niri reloads `config.kdl` live after
 that, so later edits apply instantly.
+
+<details>
+<summary><b>Installing by hand</b></summary>
+
+Every top-level folder is one app's config, named after its folder in `~/.config`. Copy the ones
+you want, backing up anything already there:
+
+```sh
+for d in niri waybar rofi quickshell; do   # …or any other folders
+  [ -e ~/.config/$d ] && mv ~/.config/$d ~/.config/${d}_bak
+  cp -r "$d" ~/.config/
+done
+```
+
+</details>
 
 ## Requirements
 
+`install.sh` installs all of these on Fedora; the full list is the `pkgs` array at its top.
+
 - **Desktop:** `niri`, `waybar`, `rofi`, `swaync`, `swayidle`, `wlogout`, `awww` (wallpaper),
-  `copyq`, `fcitx5`, `quickshell` (desktop widgets and the volume/brightness pop-ups), the Inter font,
+  `copyq`, `cliphist`, `fcitx5`, `quickshell` (desktop widgets and the volume/brightness pop-ups),
   `wl-gammarelay-rs` from git (`cargo install --git https://github.com/MaxVerevkin/wl-gammarelay-rs`, dimming below 0%)
 - **Lock screen:** `swaylock-effects`, not plain `swaylock`, because the config uses its
-  effects options. On Fedora it's in the [Terra](https://terra.fyralabs.com/) repo:
-  `sudo dnf swap swaylock swaylock-effects`
+  effects options. On Fedora it's in Terra: `sudo dnf swap swaylock swaylock-effects`
 - **System:** `brightnessctl`, `ddcutil`, `playerctl`, `wireplumber`, `network-manager-applet`,
   `blueman`, `power-profiles-daemon`
-- **Fonts and cursor:** FiraCode Nerd Font,
+- **Tools the scripts call:** `grim`, `slurp`, `wl-clipboard`, `tesseract`, `zbar`, `jq`, `fzf`, `fd`, `ImageMagick`, `zenity`
+- **Shell:** `zsh`, oh-my-zsh with `zsh-syntax-highlighting`, `eza`, `bat`, `zoxide`, `thefuck`
+- **Fonts and cursor:** the Inter font, FiraCode Nerd Font,
   [Iosevka Etoile](https://github.com/be5invis/Iosevka/releases) (Regular, Bold, ExtraBold), Bibata-Modern-Ice
 
 <p align="center"><img src=".github/assets/divider.svg" width="100%" alt=""></p>
