@@ -1,0 +1,47 @@
+// Blot: the window soaks back into the centre through a soft, organic
+// edge. No colour; the edge shape changes per window.
+animations {
+    window-close {
+        duration-ms 300
+        curve "ease-out-quad"
+        custom-shader r"
+            float ink_hash(vec2 p) {
+                return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+            }
+
+            float ink_noise(vec2 p) {
+                vec2 i = floor(p);
+                vec2 f = fract(p);
+                f = f * f * (3.0 - 2.0 * f);
+                return mix(mix(ink_hash(i), ink_hash(i + vec2(1.0, 0.0)), f.x),
+                           mix(ink_hash(i + vec2(0.0, 1.0)), ink_hash(i + vec2(1.0, 1.0)), f.x), f.y);
+            }
+
+            float ink_fbm(vec2 p) {
+                float v = 0.0;
+                float amp = 0.5;
+                for (int i = 0; i < 4; i++) {
+                    v += amp * ink_noise(p);
+                    p *= 2.1;
+                    amp *= 0.5;
+                }
+                return v;
+            }
+
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                float p = 1.0 - niri_clamped_progress;
+                vec2 uv = coords_geo.xy;
+                vec4 win = texture2D(niri_tex, (niri_geo_to_tex * vec3(uv, 1.0)).st);
+
+                // 0 at centre, 1 at the corners, whatever the aspect ratio.
+                vec2 c = (uv - 0.5) * size_geo.xy;
+                float d = length(c) / length(0.5 * size_geo.xy);
+                vec2 n = c / max(size_geo.x, size_geo.y) + niri_random_seed * 100.0;
+                float edge = d + (ink_fbm(n * 5.0) - 0.5) * 0.2
+                               + (ink_fbm(n * 20.0) - 0.5) * 0.06;
+
+                return win * smoothstep(0.06, -0.06, edge - mix(-0.25, 1.25, p));
+            }
+        "
+    }
+}

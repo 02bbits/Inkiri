@@ -1,0 +1,48 @@
+// Vertical twin of the default bar: same modules (modules.jsonc), same order, laid
+// down the left edge. Only what can't fit 48px wide is overridden here; keys set
+// below win over the included ones. Switch bars: scripts/waybar/bar.sh
+{
+    "include": "~/.config/waybar/modules.jsonc",
+    "reload_style_on_change": true,
+    "position": "left",
+    "width": 48,
+    "height": 900,
+    "spacing": 10,
+    "margin-left": 6,
+    "margin-right": 6,
+    "modules-left": [
+        "custom/username",
+        "group/player"
+    ],
+    "modules-center": [
+        "group/system-info", // custom/arrow-left, cpu, memory, disk
+        "niri/workspaces#word",
+        "group/utils"
+    ],
+    "modules-right": [
+        "group/system", // custom/arrow-left, network, pulseaudio, power-profiles-daemon
+        "battery",
+        "custom/notifications",
+        "clock"
+    ],
+    // text that is wider than the bar reads top-to-bottom instead
+    "custom/username": {
+        "format": "{0}.",
+        "rotate": 90
+    },
+    "mpris": {
+        "rotate": 90,
+        "title-len": 24
+    },
+    // icon is the CSS background; the profile name doesn't fit beside it
+    "power-profiles-daemon": {
+        "format": "​"
+    },
+    "niri/workspaces#word": {
+        "format": "{icon}"
+    },
+    "clock": {
+        "format": "{:%H\n%M}",
+        "format-alt": "{:%d\n%m}"
+    }
+}

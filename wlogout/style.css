@@ -1,0 +1,63 @@
+* {
+    background-image: none;
+    box-shadow: none;
+	all: unset;
+	transition: 600ms cubic-bezier(0.15, 0.7, 0.1, 1);
+}
+
+window {
+	background: rgba(0, 0, 0, 0.8);
+    border: 7rem rgba(0, 0, 0, 0.8);
+}
+
+button {
+	font: bold 24px "FiraCode Nerd Font";
+	/* background-color: rgba(2, 3, 5, 0.35); */
+	background-color: transparent;
+	color: #f0ebd8;
+	border-radius: 15px;
+    text-decoration-color: #f0ebd8;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 45%;
+    border: 2px solid transparent;
+}
+
+button:focus,
+button:active,
+button:hover {
+	background-color: rgba(27,27,27,0.9);
+    border: 2px solid #f0ebd8;
+    border-bottom: 2rem solid #f0ebd8;
+    margin-bottom: 4rem;
+}
+
+#lock {
+    background-image: url("icons/lock.svg");
+    padding: 3rem;
+}
+
+#logout {
+    background-image: url("icons/logout.svg");
+    padding: 2rem;
+}
+
+#suspend {
+    background-image: url("icons/suspend.svg");
+    padding: 2rem;
+}
+
+#hibernate {
+    background-image: url("icons/hibernate.svg");
+    padding: 2rem;
+}
+
+#shutdown {
+    background-image: url("icons/shutdown.svg");
+    padding: 2rem;
+}
+
+#reboot {
+    background-image: url("icons/reboot.svg");
+    padding: 2rem;
+}

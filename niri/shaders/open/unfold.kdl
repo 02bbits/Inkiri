@@ -1,0 +1,26 @@
+// Unfold: a 2px accent (#b01949) line draws out across the middle, then
+// opens vertically into the window.
+animations {
+    window-open {
+        duration-ms 320
+        curve "cubic-bezier" 0.65 0 0.35 1
+        custom-shader r"
+            float ink_box(vec2 uv, vec2 size, vec2 half_size) {
+                float r = min(15.0, min(half_size.x, half_size.y));
+                vec2 q = abs(uv - 0.5) * size - half_size + r;
+                return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+            }
+
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                float p = 1.0 - niri_clamped_progress;
+                vec2 scale = vec2(1.0 - smoothstep(0.6, 1.0, p),
+                                  mix(1.0, 2.0 / size_geo.y, smoothstep(0.0, 0.7, p)));
+                vec2 uv = clamp((coords_geo.xy - 0.5) / max(scale, 0.0001) + 0.5, 0.0, 1.0);
+                vec4 win = texture2D(niri_tex, (niri_geo_to_tex * vec3(uv, 1.0)).st);
+
+                float shown = clamp(0.5 - ink_box(coords_geo.xy, size_geo.xy, 0.5 * size_geo.xy * scale), 0.0, 1.0);
+                return mix(win, vec4(0.690, 0.098, 0.286, 1.0), smoothstep(0.3, 0.7, p)) * shown;
+            }
+        "
+    }
+}

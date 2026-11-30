@@ -1,0 +1,37 @@
+
+{
+    "label" : "lock",
+    "action" : "sleep 0.1 && $HOME/.config/scripts/hyprland/lock_screen.sh",
+    "text" : "  lock  ",
+    "keybind" : "l"
+}
+{
+    "label" : "logout",
+    "action" : "hyprctl clients -j | jq -r '.[].pid' | xargs kill; pkill Hyprland || pkill niri || loginctl terminate-user $USER",
+    "text" : "  logout ",
+    "keybind" : "e"
+}
+{
+    "label" : "suspend",
+    "action" : "sleep 0.1 && $HOME/.config/scripts/hyprland/lock_screen.sh & systemctl suspend -i",
+    "text" : " sleep  ",
+    "keybind" : "u"
+}
+{
+    "label" : "hibernate",
+    "action" : "systemctl hibernate || loginctl hibernate",
+    "text" : "hibernate",
+    "keybind" : "h"
+}
+{
+    "label" : "reboot",
+    "action" : "hyprctl clients -j | jq -r '.[].pid' | xargs kill; systemctl reboot || loginctl reboot",
+    "text" : " reboot ",
+    "keybind" : "r"
+}
+{
+    "label" : "shutdown",
+    "action" : "hyprctl clients -j | jq -r '.[].pid' | xargs kill; systemctl poweroff || loginctl poweroff",
+    "text" : "poweroff",
+    "keybind" : "s"
+}

@@ -1,0 +1,7 @@
+/* Weather card — minimal-menu-icons.rasi, wider. Rows are info only, so the footer keeps just esc. */
+@import "~/.config/rofi/minimal-menu-icons.rasi"
+
+window     { width: 600px; }
+listview   { lines: 12; }
+box-footer { children: [ textbox-gap, textbox-k4 ]; }
+

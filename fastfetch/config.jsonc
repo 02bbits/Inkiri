@@ -1,0 +1,62 @@
+{
+  "logo": {
+    "type": "auto",
+    "color": {"1": "red"}
+  },
+  "display": {
+    "separator": "  "
+  },
+  "modules": [
+    "break",
+    {
+      "type": "users",
+      "key": "  \u001b[31m·\u001b[0m",
+      "format": "\u001b[31m{1}\u001b[0m"
+    },
+    {
+      "type": "os",
+      "key": "  \u001b[90m·\u001b[0m",
+      "format": "\u001b[90m{3}\u001b[0m"
+    },
+    {
+      "type": "kernel",
+      "key": "  \u001b[90m·\u001b[0m",
+      "format": "\u001b[90m{2}\u001b[0m"
+    },
+    {
+      "type": "wm",
+      "key": "  \u001b[90m·\u001b[0m",
+      "format": "\u001b[90m{1}\u001b[0m"
+    },
+    {
+      "type": "shell",
+      "key": "  \u001b[90m·\u001b[0m",
+      "format": "\u001b[90m{1}\u001b[0m"
+    },
+    {
+      "type": "cpu",
+      "key": "  \u001b[90m·\u001b[0m",
+      "format": "\u001b[90m{1}\u001b[0m"
+    },
+    {
+      "type": "memory",
+      "key": "  \u001b[90m·\u001b[0m",
+      "format": "\u001b[90m{2}\u001b[0m"
+    },
+    "break",
+    // {
+    //   "type": "custom",
+    //   "key": "  \u001b[31m─────────────────\u001b[0m",
+    //   "format": "",
+    //   "separator": false
+    // },
+    // "break",
+    {
+        "type": "custom",
+        "keyColor": "green",
+        "key": "  ",
+        "format": "\u001b[90m  \u001b[31m  \u001b[33m  \u001b[32m  \u001b[34m  \u001b[36m  \u001b[35m  \u001b[37m  \u001b[38m  \u001b[39m "
+        },
+    "break"
+  ]
+}

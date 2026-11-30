@@ -1,0 +1,27 @@
+// Hairline: a window-shaped reveal grows from the centre, edged by a 1px
+// accent (#b01949) line that fades out as it reaches the border.
+animations {
+    window-open {
+        duration-ms 350
+        curve "ease-out-cubic"
+        custom-shader r"
+            float ink_box(vec2 uv, vec2 size, vec2 half_size) {
+                float r = min(15.0, min(half_size.x, half_size.y));
+                vec2 q = abs(uv - 0.5) * size - half_size + r;
+                return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+            }
+
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                float p = niri_clamped_progress;
+                vec2 uv = coords_geo.xy;
+                vec4 win = texture2D(niri_tex, (niri_geo_to_tex * vec3(uv, 1.0)).st);
+
+                float sd = ink_box(uv, size_geo.xy, 0.5 * size_geo.xy * p);
+                float shown = clamp(0.5 - sd, 0.0, 1.0);
+                float line = (1.0 - smoothstep(0.5, 1.5, abs(sd))) * (1.0 - smoothstep(0.6, 1.0, p));
+
+                return mix(win * shown, vec4(0.690, 0.098, 0.286, 1.0), line);
+            }
+        "
+    }
+}

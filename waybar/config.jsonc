@@ -1,0 +1,25 @@
+{
+    "include": "~/.config/waybar/modules.jsonc",
+    "reload_style_on_change": true,
+    "width": 1100,
+    "height": 48,
+    "spacing": 10,
+    "margin-top": 6,
+    "margin-bottom": 6,
+    "modules-left": [
+        "custom/username",
+        "group/player"
+    ],
+    "modules-center": [
+        // "group/info",
+        "group/system-info", // custom/seperator-right, cpu, memory, disk
+        "niri/workspaces#word",
+        "group/utils"
+    ],
+    "modules-right": [
+        "group/system", // custom/seperator-left, network, pulseaudio, power-profiles-daemon
+        "battery",
+        "custom/notifications",
+        "clock"
+    ]
+}

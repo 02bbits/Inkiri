@@ -1,0 +1,557 @@
+include "monitor.kdl"
+
+workspace "browser"
+workspace "development"
+workspace "note"
+workspace "communication"
+
+input {
+    keyboard {
+        repeat-rate 57
+        repeat-delay 220
+        // numlock
+    }
+
+    touchpad {
+        // off
+        tap
+        // dwt
+        // dwtp
+        // drag false
+        // drag-lock
+        natural-scroll
+        accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "two-finger"
+        // disabled-on-external-mouse
+    }
+
+    mouse {
+        // off
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "no-scroll"
+    }
+
+    trackpoint {
+        // off
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "on-button-down"
+        // scroll-button 273
+        // scroll-button-lock
+        // middle-emulation
+    }
+
+    // warp-mouse-to-focus
+
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+output "eDP-1" {
+    // off
+    mode "1920x1080@144.000"
+
+    scale 1
+
+    transform "normal"
+}
+
+output "HDMI-A-1" {
+    mode "2560x1440@120.001"
+    scale 1.1
+    transform "normal"
+    position x=0 y=0
+    focus-at-startup
+}
+
+layout {
+    gaps 5
+    center-focused-column "never"
+    always-center-single-column
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+
+        // fixed 1920
+    }
+
+    // preset-window-heights { }
+
+    default-column-width { proportion 0.5; }
+    // default-column-width {}
+    focus-ring {
+        width 2
+        active-color "#b01949"
+        // active-color "#bbccff"
+        // active-gradient from="#AD0034" to="#bbccff" angle=315
+        inactive-color "#50504f"
+    }
+
+    border {
+        off
+
+        width 4
+        active-color "#b01949"
+        inactive-color "#50504f"
+
+        urgent-color "#b01949"
+        // active-gradient from="#e5989b" to="#ffb4a2" angle=45 relative-to="workspace-view" in="oklch longer hue"
+
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+    }
+
+    shadow {
+        off
+        // shadow artifacts inside the CSD rounded corners. This setting fixes
+        // those artifacts.
+        // draw the shadow correctly, without having to draw it behind the
+        // draws any.
+        // draw-behind-window true
+
+        softness 7
+
+        spread 2
+
+        offset x=2 y=2
+
+        color "#b01949"
+    }
+    tab-indicator {
+        // off
+        on
+        hide-when-single-tab
+        place-within-column
+        gap 5
+        width 4
+        length total-proportion=1.0
+        position "right"
+        gaps-between-tabs 2
+        corner-radius 15
+        active-color "#b01949"
+        inactive-color "#50504f"
+        urgent-color "#f0ebd8"
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+        // urgent-gradient from="#800" to="#a33" angle=45
+    }
+    struts {
+        // left 64
+        // right 64
+        // top 64
+        // bottom 64
+    }
+    insert-hint {
+        color "#b0194980"
+        // gradient from="#ffbb6680" to="#ffc88080" angle=45 relative-to="workspace-view"
+    }
+}
+
+// spawn-at-startup "dbus-update-activation-environment --systemd --all"
+// spawn-at-startup "systemctl --user import-environment QT_QPA_PLATFORMTHEME"
+
+spawn-sh-at-startup "bash $HOME/.config/scripts/waybar/bar.sh"
+spawn-sh-at-startup "swaync -c $HOME/.config/swaync/config.json -s $HOME/.config/swaync/style.css"
+spawn-at-startup "awww-daemon"
+spawn-sh-at-startup "copyq --start-server"
+
+spawn-at-startup "fcitx5"
+spawn-at-startup "nm-applet"
+spawn-at-startup "blueman-applet"
+
+// spawn-sh-at-startup "wl-paste --watch cliphist store"
+// spawn-sh-at-startup "bash $HOME/.config/scripts/hyprland/start_keyring.sh"
+
+spawn-at-startup "/usr/libexec/kf6/polkit-kde-authentication-agent-1"
+spawn-sh-at-startup "amixer -c 0 sset 'Internal Mic Boost' 0"
+
+// quickshell
+// desktop widgets + volume/brightness OSDs, one process (quickshell/ package in dotfiles)
+spawn-sh-at-startup "quickshell -p ~/.config/quickshell/desktop"
+// per-output software dim below hardware 0% (scripts/niri/brightness.sh, rofi dim menu)
+spawn-sh-at-startup "~/.cargo/bin/wl-gammarelay-rs run"
+spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+
+// scripts
+spawn-sh-at-startup "bash $HOME/.config/scripts/niri/timeout.sh"
+spawn-sh-at-startup "bash $HOME/.config/scripts/system/battery_watch.sh"
+spawn-sh-at-startup "bash $HOME/.config/scripts/rofi/screentime.sh --log"
+
+// apps
+// spawn-at-startup "systemctl --user restart syncthing.service"
+
+overview {
+    backdrop-color "#0e0e0e"
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+cursor {
+    // xcursor-theme "Bibata-Modern-Ice"
+    xcursor-theme "Mocu-Black-Right"
+    // xcursor-theme "Bibata-Rainbow-Modern"
+    xcursor-size 24
+}
+
+environment {
+    XCURSOR_SIZE "24"
+    XCURSOR_THEME "Mocu-Black-Right"
+
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    QT_AUTO_SCREEN_SCALE_FACTOR "1"
+    QT_STYLE_OVERRIDE "kvantum"
+    QT_QPA_PLATFORMTHEME "kde"
+    QT_QPA_PLATFORM "wayland;xcb"
+ 
+    GBM_BACKEND "nvidia-drm"
+    LIBVA_DRIVER_NAME "nvidia"
+    __GLX_VENDOR_LIBRARY_NAME "nvidia"
+    __NV_PRIME_RENDER_OFFLOAD "1"
+    __VK_LAYER_NV_optimus "NVIDIA_only"
+
+    // For Vivado
+    _JAVA_AWT_WM_NONREPARENTING "1"
+}
+
+// screenshot-path null
+
+animations {
+    slowdown 0.8
+
+    workspace-switch {
+        off
+        spring damping-ratio=1.2 stiffness=550 epsilon=0.0001
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+    }
+
+    exit-confirmation-open-close {
+        spring damping-ratio=0.6 stiffness=500 epsilon=0.01
+    }
+
+    screenshot-ui-open {
+        duration-ms 300
+        curve "ease-out-quad"
+    }
+
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    recent-windows-close {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.001
+    }
+}
+
+// Window open/close shaders: swap in any file from shaders/open and shaders/close.
+include "shaders/open/hairline-retro.kdl"
+include "shaders/close/pen-retro.kdl"
+
+blur {
+    // off
+    passes 6
+    offset 0
+    noise 0.02
+    saturation 10.5
+}
+
+window-rule {
+    // match is-active=false
+    draw-border-with-background false
+    geometry-corner-radius 15
+    clip-to-geometry true
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id="org.mozilla.firefox"
+    match app-id="app.zen_browser.zen"
+    match app-id="chromium-browser"
+    open-on-workspace "browser"
+}
+
+window-rule {
+    match app-id="dev.zed.Zed"
+    match app-id="com.mitchellh.ghostty"
+    match app-id="Alacritty"
+    match app-id="kitty"
+    match app-id="code"
+    match app-id="virt-manager"
+    match app-id="org.godotengine.Editor"
+    open-on-workspace "development"
+}
+
+window-rule {
+    match app-id="md.obsidian.Obsidian"
+    match app-id="ONLYOFFICE"
+    open-on-workspace "note"
+}
+
+window-rule {
+    match app-id="org.telegram.desktop"
+    match app-id="discord"
+    open-on-workspace "communication"
+}
+
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+window-rule {
+    match app-id="com.github.hluk.copyq$"
+    match app-id="espanso$"
+    open-floating true
+    focus-ring {
+        width 2
+        active-color "#50504f"
+    }
+    default-column-width { proportion 0.3; }
+    default-window-height { fixed 450; }
+    min-width 400
+    max-width 400
+    min-height 450
+    max-height 450
+    default-floating-position x=0 y=0 relative-to="top"
+}
+
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+}
+
+layer-rule {
+    shadow {
+        on
+        // off
+        softness 20
+        spread 2
+        offset x=0 y=0
+        draw-behind-window true
+        color "#11111199"
+    }
+    geometry-corner-radius 15
+}
+
+layer-rule {
+    match namespace="swaync-notification-window"
+    match namespace="quickshell"
+    match namespace="waybar"
+    geometry-corner-radius 15
+    shadow {
+        off
+    }
+
+    background-effect {
+        // blur true
+        // noise 0.1
+        // saturation 3
+    }
+}
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    Mod+Return hotkey-overlay-title="Open a Terminal: Ghostty" { spawn-sh "ghostty +new-window"; }
+    Mod+D hotkey-overlay-title="Run an Application: wofi" { spawn-sh "sh $HOME/.config/scripts/niri/launch_drun.sh"; }
+    Mod+semicolon hotkey-overlay-title="Open control center" { spawn-sh "sh $HOME/.config/scripts/rofi/command-palette.sh"; }
+    Mod+E hotkey-overlay-title="Open File manager" { spawn "nautilus"; }
+    Mod+Z hotkey-overlay-title="Open Code editor" { spawn "~/.local/bin/zed"; }
+    Mod+B hotkey-overlay-title="Toggle bar" { spawn-sh "pkill -SIGUSR1 waybar"; }
+    Mod+Shift+B hotkey-overlay-title="Switch bar style" { spawn-sh "bash $HOME/.config/scripts/waybar/bar.sh toggle"; }
+    // Mod+P hotkey-overlay-title="Toggle Estenso" { spawn-sh "espanso cmd toggle"; }
+    Mod+V hotkey-overlay-title="Open clipboard" { spawn-sh " copyq toggle"; }
+    Mod+Space hotkey-overlay-title="Change Input Method" { spawn-sh "sh $HOME/.config/scripts/system/change_im.sh"; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.03+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.03-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "sh $HOME/.config/scripts/system/volume.sh --toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "sh $HOME/.config/scripts/system/volume.sh --toggle-mic"; }
+    XF86MonBrightnessDown     allow-when-locked=true { spawn-sh "sh $HOME/.config/scripts/niri/brightness.sh --dec"; }
+    XF86MonBrightnessUp     allow-when-locked=true { spawn-sh "sh $HOME/.config/scripts/niri/brightness.sh --inc"; }
+    XF86Sleep { spawn-sh "systemctl suspend"; }
+    XF86AudioPlay           { spawn-sh "playerctl play-pause"; }
+    XF86AudioNext           { spawn-sh "playerctl next"; }
+    XF86AudioPrev           { spawn-sh "playerctl previous"; }
+    XF86AudioStop           { spawn-sh "playerctl pause"; }
+    XF86AudioRewind         { spawn-sh "playerctl position 10-"; }
+    XF86Launch5         { spawn-sh "asusctl profile next && notify-send -n /usr/share/icons/hicolor/512x512/apps/rog-control-center.png \"$(asusctl profile get|head -n 1)\" -a \"ROG Control Center\" -t 1000"; }
+
+    Mod+O repeat=false { toggle-overview; }
+
+    Mod+Q repeat=false { close-window; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-or-workspace-down; }
+    Mod+Up    { focus-window-or-workspace-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-or-workspace-down; }
+    Mod+K     { focus-window-or-workspace-up; }
+    Mod+L     { focus-column-right; }
+
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Down  { move-window-down-or-to-workspace-down; }
+    Mod+Shift+Up    { move-window-up-or-to-workspace-up; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+H     { move-column-left; }
+    Mod+Shift+J     { move-window-down-or-to-workspace-down; }
+    Mod+Shift+K     { move-window-up-or-to-workspace-up; }
+    Mod+Shift+L     { move-column-right; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
+
+    Mod+Ctrl+Left  { focus-monitor-left; }
+    Mod+Ctrl+Down  { focus-monitor-down; }
+    Mod+Ctrl+Up    { focus-monitor-up; }
+    Mod+Ctrl+Right { focus-monitor-right; }
+    Mod+Ctrl+H     { focus-monitor-left; }
+    Mod+Ctrl+J     { focus-monitor-down; }
+    Mod+Ctrl+K     { focus-monitor-up; }
+    Mod+Ctrl+L     { focus-monitor-right; }
+
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+
+    Mod+Page_Down      { focus-workspace-down; }
+    Mod+Page_Up        { focus-workspace-up; }
+    Mod+U              { focus-workspace-down; }
+    Mod+I              { focus-workspace-up; }
+    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
+    Mod+Ctrl+U         { move-column-to-workspace-down; }
+    Mod+Ctrl+I         { move-column-to-workspace-up; }
+
+    Mod+Shift+Page_Down { move-workspace-down; }
+    Mod+Shift+Page_Up   { move-workspace-up; }
+    Mod+Shift+U         { move-workspace-down; }
+    Mod+Shift+I         { move-workspace-up; }
+    Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { focus-column-right; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { focus-column-left; }
+
+    Mod+WheelScrollRight      { focus-column-right; }
+    Mod+WheelScrollLeft       { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft  { move-column-left; }
+
+    Mod+Shift+WheelScrollDown      { focus-column-right; }
+    Mod+Shift+WheelScrollUp        { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
+
+    // discrete intervals.
+    // example binds are "inverted", since we have natural-scroll enabled for
+    // touchpads by default.
+
+    // niri is a dynamic workspace system, so these commands are kind of
+    // "best effort". Trying to refer to a workspace index bigger than
+    // the current workspace count will instead refer to the bottommost
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+Shift+0 { move-column-to-workspace 10; }
+
+    Mod+Tab { focus-workspace-previous; }
+
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+
+    Mod+Comma  { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+F { maximize-column; }
+    Mod+M { maximize-window-to-edges; }
+    Mod+Shift+F { fullscreen-window; }
+
+    Mod+Ctrl+F { expand-column-to-available-width; }
+
+    Mod+C { center-column; }
+
+    Mod+Ctrl+C { center-visible-columns; }
+
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    Mod+T       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    Mod+W { toggle-column-tabbed-display; }
+
+    Mod+Shift+S { screenshot; }
+    Print { screenshot-screen; }
+    Ctrl+Print { screenshot-window; }
+
+    // request that niri stops processing the keyboard shortcuts defined here
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    Mod+Shift+E { quit; }
+    Ctrl+Alt+Delete { quit; }
+
+    Mod+Alt+L hotkey-overlay-title="Lock screen" { spawn "swaylock" "-f"; }
+    Mod+Shift+P { power-off-monitors; }
+    Mod+Shift+Q { spawn-sh "pkill wlogout || true && wlogout -b 6"; }
+}
+
+debug {
+    render-drm-device "/dev/dri/renderD129"
+    wait-for-frame-completion-before-queueing
+}

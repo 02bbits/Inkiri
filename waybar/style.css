@@ -1,0 +1,392 @@
+@import "ink/colors.css";
+
+* {
+    font: 800 12px "Iosevka Etoile", "FiraCode Nerd Font";
+    border-radius: 0px;
+    box-shadow: none;
+    text-shadow: none;
+    /* text-shadow: 0 0 2px rgba(240, 235, 216, 0.45); */
+}
+
+window#waybar {
+    background: alpha(@base, 0.99);
+    border-radius: 20px;
+    border: 2px solid @border;
+}
+
+tooltip {
+    background: @base;
+    border: 2px solid @border;
+    border-radius: 15px;
+    color: @text;
+}
+tooltip label {
+    color: @text;
+    padding: 5px 3px 5px 3px;
+    font: 500 15px "Iosevka Etoile";
+}
+
+tooltip decoration {
+    border-radius: 12px;   /* fixes the outer CSD/window shadow box edge */
+    background: transparent;
+}
+
+/* ── Shared module base ───────────────────────────────────────
+   Everything below overrides pieces of these three rules, so
+   they must stay above the per-module blocks.                  */
+#cpu,
+#memory,
+#disk,
+#custom-updates,
+#pulseaudio,
+#network,
+#custom-playerlabel,
+#custom-cava,
+#custom-notifications,
+#custom-theme-switcher,
+#power-profiles-daemon,
+#control-center {
+    font: 800 15px "Iosevka Etoile", "FiraCode Nerd Font";
+    background: transparent;
+    color: @text;
+    padding: 2 6px 0 6px;
+    margin: 0 3px 0 3px;
+}
+
+#cpu,
+#memory,
+#disk,
+#custom-updates,
+#custom-playerlabel,
+#custom-cava,
+#custom-notifications,
+#custom-theme-switcher,
+#power-profiles-daemon,
+#control-center,
+#battery,
+#clock,
+#network,
+#pulseaudio,
+#custom-username {
+	transition: 1500ms cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#custom-updates:hover,
+#custom-playerlabel:hover,
+#custom-cava:hover,
+#custom-notifications:hover,
+#custom-theme-switcher:hover,
+#power-profiles-daemon:hover,
+#control-center:hover,
+#battery:hover,
+#clock:hover,
+#network:hover,
+#pulseaudio:hover,
+#custom-username:hover {
+    color: @accent;
+}
+
+/* Audio/network override the base block's box, so they follow it. */
+#pulseaudio,
+#network,
+#bluetooth {
+    margin: 0 5px 0 5px;
+    padding: 0 4px;
+    background: transparent;
+}
+
+/* ══ LEFT ═════════════════════════════════════════════════════
+   custom/username · group/system-info (seperator, cpu, mem, disk) */
+
+#window,
+#custom-username {
+    font: 800 18px "Iosevka Etoile", "FiraCode Nerd Font";
+    margin: 6px 0 1px 0px;
+    padding: 2px 0px 2px 10px;
+    background: transparent;
+    color: @text;
+}
+
+#custom-seperator-left {
+    margin: 12px 10px 9px 0px; /* 11px each, minus 2px to follow #system's 2px lift */
+    color: transparent;
+    border-left: 1px solid @dim;
+}
+
+#custom-seperator-right {
+    margin: 12px 0px 11px 0px;
+    color: transparent;
+    border-right: 1px solid @dim;
+}
+
+/* Left and right text sits on the bar's centre line.
+   Measured with Iosevka Etoile ExtraBold 15px; re-measure if the font changes.
+   Only the workspace labels are staggered. */
+#custom-username { padding-top: 0; }
+#cpu, #memory, #disk { font-size: 14px; }
+
+/* drawer groups sit 2px above the centre line: the extra bottom margin
+   lifts the vertically centred group by half its size */
+#player, #system-info, #utils, #system { margin-bottom: 3px; }
+
+/* telemetry, brightest to dimmest */
+#cpu    { color: @text; }
+#memory { color: @dim; }
+#disk   { color: @dim; }
+
+/* ══ CENTER ═══════════════════════════════════════════════════
+   niri/workspaces#word                                          */
+
+#workspaces {
+    margin: 2px 0px 2px -5px;
+    background: transparent;
+    color: @text;
+    padding: 0 5px 0 5px;
+}
+
+#workspaces button {
+    margin: 8px -5px 0px -5px;
+    padding: 0px;
+    color: @muted;
+}
+
+#workspaces button.empty {
+    margin: 0px -6px 0 -6px;
+    color: @dim;
+}
+
+#workspaces button.active {
+    color: @text;
+    margin: 15px -3px 0 -3px;
+}
+
+#workspaces button:hover,
+#workspaces button.urgent {
+    color: @accent;
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+#mpris {
+    font: 800 15px "Iosevka Etoile", "FiraCode Nerd Font";
+    color: @text;
+    padding: 0 6px;
+    margin: 5px 3px 0px 3px;
+    transition: 1500ms cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+#mpris:hover, #mpris.paused:hover { color: @accent; }
+#mpris.paused { color: @dim; }
+
+/* ══ RIGHT ════════════════════════════════════════════════════
+   group/utils · group/system · battery · notifications · clock  */
+
+#custom-arrow-right,
+#custom-arrow-left {
+    font: 100 16px "FiraCode Nerd Font";
+    color: @dim;
+    margin: 0;
+    padding-top: 3;
+}
+
+#custom-arrow-right {
+    padding-right: 20px;
+}
+
+#custom-arrow-left {
+    padding-left: 20px;
+}
+
+#tray {
+    margin-top: 4px;
+    background: transparent;
+}
+
+#tray menu {
+    background: @base;
+    border: 1px solid @border;
+    border-radius: 15px;
+}
+
+#custom-weather {
+    padding: 0 4px;
+}
+
+#network     { color: @dim; margin-left: -8px }
+#power-profiles-daemon { color: @dim; margin-left: -8px }
+#pulseaudio  { color: @dim; }
+#microphone  { color: @muted; }
+#bluetooth   { margin-left: 7px; }
+
+#power-profiles-daemon {
+    background: transparent;
+    margin: 0 5px 0 5px;
+    padding: 0 5px 0 0;
+}
+
+#battery, #battery.charging, #battery.plugged {
+    font: 800 15px "Iosevka Etoile", "FiraCode Nerd Font";
+    margin: 1px 10px 0 5px;
+    color: @text;
+}
+#battery:hover,
+#battery.charging:hover,
+#battery.plugged:hover { color: @accent; }
+
+@keyframes blink {
+    to {
+        color: @base;
+    }
+}
+
+#battery.critical:not(.charging) {
+    color: @accent;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#custom-notifications {
+    margin: 1px 10px 0 0px;
+    padding: 0;
+    color: @text;
+}
+
+#clock {
+    font: 800 18px "Iosevka Etoile", "FiraCode Nerd Font";
+    margin: -17px 22px -18px 0px;
+    color: @text;
+}
+
+/* ══ ICONS ════════════════════════════════════════════════════
+   Material Design SVGs from icons/ (licence in icons/LICENSE), drawn as
+   backgrounds because labels are Pango text. -gtk-recolor tints them with
+   the label's `color`, so hover/state colours still apply — but GTK only
+   recolours files named *-symbolic.svg. Each label pads the icon's side.
+   padding-left = icon offset + icon size + 4px gap to the text.
+   Must stay below the blocks above: their `background:` shorthand would
+   reset background-image.                                       */
+
+#custom-arrow-left, #custom-arrow-right,
+#mpris, #cpu, #memory, #disk, #network, #pulseaudio,
+#power-profiles-daemon, #battery, #custom-notifications {
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 16px;
+}
+
+#custom-arrow-left, #custom-arrow-right { background-size: 22px; } /* MDI chevrons are drawn small */
+#custom-arrow-left  { padding-right: 16px; background-position: right center;
+                      background-image: -gtk-recolor(url("icons/chevron-left-symbolic.svg")); }
+#custom-arrow-right { padding-left: 16px;
+                      background-image: -gtk-recolor(url("icons/chevron-right-symbolic.svg")); }
+
+#mpris         { padding-left: 26px; background-position: 6px center;
+                 background-image: -gtk-recolor(url("icons/play-symbolic.svg")); }
+#mpris.playing { background-image: -gtk-recolor(url("icons/pause-symbolic.svg")); }
+
+/* icon left, % unit right. GTK3 can't offset from the right edge, so the %
+   sits flush right and the old 6px right padding moves into the margin. */
+#cpu, #memory, #disk {
+    padding-left: 26px;
+    padding-right: 14px;
+    margin: 4px 0px 0px 9px;
+    background-position: 6px center, right center;
+    background-size: 16px, 14px;
+}
+#cpu    { background-image: -gtk-recolor(url("icons/chip-symbolic.svg")),
+                            -gtk-recolor(url("icons/percent-outline-symbolic.svg")); }
+#memory { background-image: -gtk-recolor(url("icons/chart-pie-symbolic.svg")),
+                            -gtk-recolor(url("icons/percent-outline-symbolic.svg")); }
+#disk   { background-image: -gtk-recolor(url("icons/database-symbolic.svg")),
+                            -gtk-recolor(url("icons/percent-outline-symbolic.svg")); }
+
+/* icon-only states have an empty (zero-width) label */
+#network          { padding-left: 20px; background-position: 4px center;
+                    background-image: -gtk-recolor(url("icons/wifi-off-symbolic.svg")); }
+#network.wifi     { padding-left: 24px;
+                    background-image: -gtk-recolor(url("icons/wifi-strength-4-symbolic.svg")); }
+#network.ethernet { background-image: -gtk-recolor(url("icons/ethernet-cable-symbolic.svg")); }
+
+#pulseaudio           { padding-left: 24px; background-position: 4px center;
+                        background-image: -gtk-recolor(url("icons/volume-high-symbolic.svg")); }
+#pulseaudio.bluetooth { background-image: -gtk-recolor(url("icons/headphones-symbolic.svg")); }
+#pulseaudio.muted     { padding-left: 20px;
+                        background-image: -gtk-recolor(url("icons/volume-off-symbolic.svg")); }
+
+#power-profiles-daemon             { padding-left: 20px;
+                                     background-image: -gtk-recolor(url("icons/flash-symbolic.svg")); }
+#power-profiles-daemon.balanced    { background-image: -gtk-recolor(url("icons/yin-yang-symbolic.svg")); }
+#power-profiles-daemon.power-saver { background-image: -gtk-recolor(url("icons/battery-heart-variant-symbolic.svg")); }
+
+/* level comes from the `states` classes in modules.jsonc; icons are rotated
+   copies so the battery stays horizontal */
+#battery          { padding-left: 22px; background-size: 18px;
+                    background-image: -gtk-recolor(url("icons/battery-symbolic.svg")); }
+#battery.good     { background-image: -gtk-recolor(url("icons/battery-90-symbolic.svg")); }
+#battery.b70      { background-image: -gtk-recolor(url("icons/battery-70-symbolic.svg")); }
+#battery.b50      { background-image: -gtk-recolor(url("icons/battery-50-symbolic.svg")); }
+#battery.warning  { background-image: -gtk-recolor(url("icons/battery-30-symbolic.svg")); }
+#battery.critical { background-image: -gtk-recolor(url("icons/battery-10-symbolic.svg")); }
+#battery.charging { background-image: -gtk-recolor(url("icons/battery-charging-symbolic.svg")); }
+
+/* swaync's class names; inhibited-notification shows the plain bell, as before */
+#custom-notifications              { padding-left: 20px;
+                                     background-image: -gtk-recolor(url("icons/bell-symbolic.svg")); }
+#custom-notifications.notification { background-image: -gtk-recolor(url("icons/bell-badge-symbolic.svg")); }
+#custom-notifications.dnd-notification,
+#custom-notifications.dnd-none,
+#custom-notifications.dnd-inhibited-notification,
+#custom-notifications.dnd-inhibited-none { background-image: -gtk-recolor(url("icons/bell-off-symbolic.svg")); }
+
+
+/* ══ Not currently placed in the bar ══════════════════════════
+   Styled and ready; add to config.jsonc to use.                */
+
+#control-center        { background: transparent; }
+#custom-playerlabel    { background: @surface; }
+#custom-cava           { background: @surface; }
+#custom-theme-switcher { background: @surface; }
+
+#power {
+    margin: 0px 4px 2px 4px;
+    background: transparent;
+    color: @text;
+}
+
+#taskbar {
+    margin: 0 4px;
+    padding: 0 8px;
+    background: transparent;
+    color: @text;
+}
+#taskbar button:hover  { background: @hover; }
+#taskbar button.active { background: transparent; }
+
+/* screen recorder — three segments that read as one pill */
+#custom-section,
+#custom-stop,
+#custom-record {
+    margin: 6px 0px;
+    padding: 0px 8px;
+    background: @hover;
+    color: @text;
+}
+#custom-record  { border-radius: 10px 0 0 10px; }
+#custom-section { border-radius: 0 0 0 0; }
+#custom-stop    { border-radius: 0 10px 10px 0; }
+
+#pulseaudio-slider {
+    margin: 10px;
+}
+#pulseaudio-slider slider,
+#pulseaudio-slider highlight {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+

@@ -1,0 +1,54 @@
+/* Vertical twin of the default bar. Everything comes from ../style.css (colours,
+   fonts, hover, icon files); this only turns the horizontal layout on its side:
+   icons sit above their numbers instead of left of them, drawer chevrons point
+   up/down, and the active workspace steps right instead of down. */
+@import "../style.css";
+
+/* ── Reset the horizontal offsets from style.css ────────────── */
+#custom-username, #mpris, #cpu, #memory, #disk, #network, #pulseaudio,
+#power-profiles-daemon, #battery, #custom-notifications, #clock,
+#custom-arrow-left, #custom-arrow-right, #tray, #workspaces {
+    margin: 0;
+    padding: 0;
+}
+/* style.css also offsets some states by class, which outranks the ids above */
+#network.wifi, #network.ethernet, #network.disconnected,
+#pulseaudio.muted, #pulseaudio.bluetooth,
+#battery.charging, #battery.plugged, #battery.critical, #battery.warning,
+#mpris.playing, #mpris.paused { margin: 0; padding-left: 0; padding-right: 0; }
+#player, #system-info, #utils, #system { margin: 0; }
+
+#custom-username { margin-top: 12px; }
+#clock { margin-bottom: 12px; }
+
+/* ── Workspaces: stacked, active steps right ────────────────── */
+#workspaces button,
+#workspaces button.empty { margin: 0; padding: 0; }
+#workspaces button:hover,
+#workspaces button.urgent { margin: 8px 0 8px 0; }
+#workspaces button.active { margin: 5px 0 5px 0;}
+
+/* ── Icons above numbers ────────────────────────────────────── */
+#mpris, #cpu, #memory, #disk, #network, #pulseaudio,
+#power-profiles-daemon, #battery, #custom-notifications {
+    padding-top: 22px;
+    background-position: center 2px;
+    background-size: 16px;
+}
+#battery { background-size: 18px; }
+
+/* one icon each: the % unit image doesn't fit beside the number */
+#cpu    { background-image: -gtk-recolor(url("../icons/chip-symbolic.svg")); }
+#memory { background-image: -gtk-recolor(url("../icons/chart-pie-symbolic.svg")); }
+#disk   { background-image: -gtk-recolor(url("../icons/database-symbolic.svg")); }
+
+/* icon-only states have an empty label: drop the gap below the icon */
+#network:not(.wifi), #pulseaudio.muted, #power-profiles-daemon { padding-top: 20px; }
+
+/* ── Drawer chevrons point along the bar ────────────────────── */
+#custom-arrow-left, #custom-arrow-right {
+    min-height: 22px;
+    background-position: center;
+}
+#custom-arrow-left  { background-image: -gtk-recolor(url("../icons/chevron-up-symbolic.svg")); }
+#custom-arrow-right { background-image: -gtk-recolor(url("../icons/chevron-down-symbolic.svg")); }

@@ -1,0 +1,128 @@
+/* Minimal menu — Ink, no input. Same look as command-palette.rasi: rows and key hints.
+   Typing still filters (invisibly). -mesg shows a dim line above the rows. */
+@theme "theme.rasi"
+
+configuration {
+    sort: true;
+    modi:                "drun";
+    show-icons:          true;
+    display-drun:        "";
+    drun-display-format: "{name}";
+    font:                "FiraCode Nerd Font 13";
+    terminal:            "/usr/bin/kitty";
+}
+
+window {
+    width:            440px;
+    y-offset:         8px;
+    border-color:     @border-colour;
+    background-color: @background;
+}
+
+/*****----- Message (shown only when a script passes -mesg) -----*****/
+message {
+    expand:           false;
+    padding:          14px 22px 2px 22px;
+    background-color: transparent;
+}
+
+textbox {
+    font:             "FiraCode Nerd Font Bold 10";
+    text-color:       @dim;
+    background-color: transparent;
+}
+
+/*****----- Rows -----*****/
+listview {
+    lines:            7;
+    fixed-height:     false;
+    scrollbar:        false;
+    padding:          10px 10px 10px 10px;
+    spacing:          2px;
+    background-color: transparent;
+}
+
+element {
+    padding:          10px 14px;
+    spacing:          12px;
+    border-radius:    10px;
+    background-color: transparent;
+    text-color:       @muted;
+    cursor:           pointer;
+}
+
+element selected.normal {
+    background-color: @hover;
+    text-color:       @foreground;
+}
+
+element.normal.active   { text-color: @dim; }
+element selected.active { background-color: @hover; text-color: @accent; }
+
+element-icon {
+    enabled:          false;
+    size:             1.2em;
+    background-color: transparent;
+}
+
+element-text {
+    font:             "FiraCode Nerd Font 12";
+    background-color: transparent;
+    text-color:       inherit;
+    highlight:        @accent;
+    vertical-align:   0.5;
+    cursor:           inherit;
+}
+
+/*****----- Key hints -----*****/
+box-footer {
+    expand:           false;
+    orientation:      horizontal;
+    padding:          10px 16px;
+    spacing:          8px;
+    background-color: transparent;
+    border:           1px 0px 0px 0px;
+    border-color:     @divider;
+    children:         [ textbox-k1, textbox-l1, textbox-k2, textbox-l2, textbox-gap, textbox-k4 ];
+}
+
+textbox-k1, textbox-k2, textbox-k4 {
+    font:             "FiraCode Nerd Font Bold 9";
+    text-color:       @muted;
+    background-color: @surface;
+    border-radius:    6px;
+    padding:          3px 7px;
+    expand:           false;
+    vertical-align:   0.5;
+}
+
+textbox-l1, textbox-l2 {
+    font:             "FiraCode Nerd Font 9";
+    text-color:       @dim;
+    background-color: transparent;
+    expand:           false;
+    vertical-align:   0.5;
+    margin:           0px 6px 0px 0px;
+}
+
+textbox-k1  { content: "↑↓"; }
+textbox-l1  { content: "move"; }
+textbox-k2  { content: "↵"; }
+textbox-l2  { content: "select"; }
+textbox-gap { content: ""; expand: true; background-color: transparent; }
+textbox-k4  { content: "esc"; }
+
+/*****----- No extras -----*****/
+prompt         { enabled: false; }
+case-indicator { enabled: false; }
+mode-switcher  { enabled: false; }
+
+mainbox {
+    padding:          0px;
+    spacing:          0px;
+    background-color: transparent;
+    children:         [ message, listview];
+}
+
+inputbar { enabled: false; }
+entry    { enabled: false; }

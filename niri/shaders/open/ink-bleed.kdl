@@ -1,0 +1,61 @@
+// Ink bleed: the window spreads from the centre through a noisy edge with
+// a wide wine-red fringe (accent #b01949 to accent_dim #6b1030).
+animations {
+    window-open {
+        duration-ms 400
+        curve "ease-out-cubic"
+        custom-shader r"
+            float ink_hash(vec2 p) {
+                return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+            }
+
+            float ink_noise(vec2 p) {
+                vec2 i = floor(p);
+                vec2 f = fract(p);
+                f = f * f * (3.0 - 2.0 * f);
+                return mix(mix(ink_hash(i), ink_hash(i + vec2(1.0, 0.0)), f.x),
+                           mix(ink_hash(i + vec2(0.0, 1.0)), ink_hash(i + vec2(1.0, 1.0)), f.x), f.y);
+            }
+
+            float ink_fbm(vec2 p) {
+                float v = 0.0;
+                float amp = 0.5;
+                for (int i = 0; i < 4; i++) {
+                    v += amp * ink_noise(p);
+                    p *= 2.1;
+                    amp *= 0.5;
+                }
+                return v;
+            }
+
+            // Ink theme: the window bleeds out from the centre behind a
+            // wine-red fringe (accent #b01949 fading to accent_dim #6b1030).
+            vec4 ink_bleed(vec3 coords_geo, vec3 size_geo, float p) {
+                vec2 uv = coords_geo.xy;
+                vec4 win = texture2D(niri_tex, (niri_geo_to_tex * vec3(uv, 1.0)).st);
+
+                // 0 at centre, 1 at the corners, whatever the aspect ratio.
+                vec2 c = (uv - 0.5) * size_geo.xy;
+                float d = length(c) / length(0.5 * size_geo.xy);
+                vec2 n = c / max(size_geo.x, size_geo.y);
+                float edge = d + (ink_fbm(n * 7.0) - 0.5) * 0.4
+                               + (ink_fbm(n * 28.0) - 0.5) * 0.15;
+                float diff = edge - mix(-0.4, 1.35, p);
+
+                float shown = smoothstep(0.0, -0.04, diff);
+                float wet = smoothstep(0.08, 0.0, diff);
+                vec3 ink = mix(vec3(0.420, 0.063, 0.188), vec3(0.690, 0.098, 0.286), wet);
+
+                // Keep the fringe inside the 15px window corners.
+                vec2 q = abs(uv - 0.5) * size_geo.xy - 0.5 * size_geo.xy + 15.0;
+                float inside = clamp(0.5 - (length(max(q, 0.0)) - 15.0), 0.0, 1.0);
+
+                return win * shown + vec4(ink, 1.0) * (wet - shown) * inside;
+            }
+
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                return ink_bleed(coords_geo, size_geo, niri_clamped_progress);
+            }
+        "
+    }
+}
